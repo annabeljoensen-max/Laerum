@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lærum - Ókeypis Skúlahjálp fyri Føroyskar Næmingar</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a365d;
+            background-color: #f5f0e8;
+        }
+
+        /* Color Variables - Exact Logo Colors */
+        :root {
+            --primary-dark: #0d1248;
+            --primary-medium: #2c5282;
+            --primary-light: #4299e1;
+            --accent-beige: #f5efe7;
+            --accent-light: #faf9f7;
+            --text-dark: #1a365d;
+            --text-light: #4a5568;
+            --white: #ffffff;
+            --shadow: rgba(26, 54, 93, 0.15);
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--primary-dark);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .nav__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* Header logo image */
+        .logo-img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .logo__main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo__tagline {
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .nav__links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav__link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav__link:hover {
+            color: var(--primary-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+            color: var(--white);
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .hero__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero__title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero__subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero__buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn--primary {
+            background-color: var(--white);
+            color: var(--primary-dark);
+        }
+
+        .btn--primary:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn--secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn--secondary:hover {
+            background-color: var(--white);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .about__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .about__title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 3rem;
+        }
+
+        .about__content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about__description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .about__features {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .feature {
+            padding: 1.5rem;
+            background-color: var(--accent-beige);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .feature__title {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature__description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* How it Works Section */
+        .how-it-works {
+            padding: 80px 0;
+            background-color: var(--accent-beige);
+        }
+
+        .how-it-works__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .how-it-works__title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step__number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-light);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step__title {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .step__description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .contact__title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact__description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .contact__email {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-dark);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact__email:hover {
+            background-color: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-medium);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer__text {
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav__container {
+                padding: 0 1rem;
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+
+            .nav__links {
+                margin-top: 1rem;
+                gap: 1rem;
+            }
+
+            .logo {
+                align-items: center;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero__title {
+                font-size: 2.5rem;
+            }
+
+            .hero__subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero__buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about__content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .about__title,
+            .how-it-works__title,
+            .contact__title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__title {
+                font-size: 2rem;
+            }
+
+            .hero__subtitle {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Focus States - Following Orlando's Design Standards */
+        .btn:focus,
+        .nav__link:focus,
+        .contact__email:focus {
+            outline: none;
+        }
+
+        .btn:focus {
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+        }
+
+        .nav__link:focus {
+            color: var(--primary-light);
+        }
+
+        .contact__email:focus {
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__logo">
+                    <a href="#" aria-label="Lærum - heim">
+                        <img src="img/Screenshot 2025-10-21 144658.png" alt="LÆRUM - Lær um alt!" class="logo-img">
+                    </a>
+                </div>
+                <div class="nav__links">
+                    <a href="#about" class="nav__link">Um Lærum</a>
+                    <a href="#how-it-works" class="nav__link">Hvussu tað virkar</a>
+                    <a href="#contact" class="nav__link">Samband</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero__container">
+            <div class="hero__content">
+                <h1 class="hero__title">Ókeypis skúlahjálp fyri allar næmingar</h1>
+                <p class="hero__subtitle">Samband við kvalifiseraðar lærarar fyri persónliga akademiska hjálp. Fá hjálp við skúlatingum, heilt ókeypis.</p>
+                <div class="hero__buttons">
+                    <a href="#contact" class="btn btn--primary">Byrja her</a>
+                    <a href="#how-it-works" class="btn btn--secondary">Lær meira</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about__container">
+            <h2 class="about__title">Hvat er Lærum?</h2>
+            <div class="about__content">
+                <div class="about__text">
+                    <p class="about__description">
+                        Lærum er ein ókeypis føroyskur online pallur, sum er ætlaður at stuðla næmingum av øllum aldrum við teirra skúlatingum við at samanbinda teir við kvalifiseraðar lærarar fyri persónliga akademiska hjálp.
+                    </p>
+                    <p class="about__description">
+                        Okkara ætlan er at tryggja, at hvør næming í Føroyum hevur rætt til góða útbúgving og stuðul, óansæð hvørjar umstøður teir hava.
+                    </p>
+                </div>
+                <div class="about__features">
+                    <div class="feature">
+                        <h3 class="feature__title">Fyri Næmingar</h3>
+                        <p class="feature__description">Fá persónliga hjálp við heimaarbeiði og læring frá kvalifiseraðum lærarum.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Fyri Lærarar</h3>
+                        <p class="feature__description">Tjena pening við at veita útbúgvingarstuðul til næmingar, sum hava brúk fyri hjálp.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">Heilt Ókeypis</h3>
+                        <p class="feature__description">Ongin kostnaður fyri næmingar - vit trúgva, at útbúgving skal vera tæk fyri allar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="how-it-works__container">
+            <h2 class="how-it-works__title">Hvussu Lærum Virkar</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step__number">1</div>
+                    <h3 class="step__title">Skráset teg</h3>
+                    <p class="step__description">Stovna titt konto sum næmingur ella lærari</p>
+                </div>
+                <div class="step">
+                    <div class="step__number">2</div>
+                    <h3 class="step__title">Samanbinda</h3>
+                    <p class="step__description">Finn rætta læraran fyri titt evni ella samanbinda við næmingar, sum hava brúk fyri hjálp</p>
+                </div>
+                <div class="step">
+                    <div class="step__number">3</div>
+                    <h3 class="step__title">Lær Saman</h3>
+                    <p class="step__description">Fá persónliga stuðul og betra titt akademiska framstig</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact__container">
+            <h2 class="contact__title">Fá Samband</h2>
+            <p class="contact__description">Til reiðar at luttaka í Lærum? Hevur tú spurningar? Vit ynskja at hoyra frá tær!</p>
+            <div class="contact__info">
+                <a href="mailto:laerum.laerum@gmail.com" class="contact__email">laerum.laerum@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">&copy; 2025 Lærum. Stuðul fyri útbúgving í Føroyum.</p>
+        </div>
+    </footer>
+</body>
+</html>
